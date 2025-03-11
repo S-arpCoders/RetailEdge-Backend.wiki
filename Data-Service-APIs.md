@@ -95,5 +95,133 @@
   - `500 Internal Server Error` if there is an issue deleting the user.  
 
 ---
+# Product API Endpoints
 
-This documentation now fully reflects the CRUD operations for users. 🚀 Let me know if you need further adjustments!
+## Base URL
+
+`/product`
+
+### 1. **Create a new product**
+
+- **Method**: `POST`
+- **Endpoint**: `/product`
+- **Request Body**:
+```json
+{
+    "productId": 1,
+    "name": "Product Name",
+    "description": "Product Description",
+    "categoryId": 1,
+    "price": 19.99,
+    "stockQuantity": 100,
+    "barcode": "123456789",
+    "warehouseId": 1
+}
+```
+- **Response**:
+  - **Status**: `201 Created` (if successfully added)
+  - **Status**: `500 Internal Server Error` (if an error occurs)
+
+---
+
+### 2. **Get a product by ID**
+
+- **Method**: `GET`
+- **Endpoint**: `/product/{productId}`
+- **Path Variable**:
+  - `productId` (int) - The ID of the product to retrieve.
+- **Response**:
+```json
+{
+    "productId": 1,
+    "name": "Product Name",
+    "description": "Product Description",
+    "categoryId": 1,
+    "price": 19.99,
+    "stockQuantity": 100,
+    "barcode": "123456789",
+    "warehouseId": 1
+}
+```
+- **Status**: `200 OK` (if product is found)
+- **Status**: `404 Not Found` (if product is not found)
+
+---
+
+### 3. **Get all products**
+
+- **Method**: `GET`
+- **Endpoint**: `/product`
+- **Response**:
+```json
+[
+    {
+        "productId": 1,
+        "name": "Product Name",
+        "description": "Product Description",
+        "categoryId": 1,
+        "price": 19.99,
+        "stockQuantity": 100,
+        "barcode": "123456789",
+        "warehouseId": 1
+    },
+    {
+        "productId": 2,
+        "name": "Another Product",
+        "description": "Another Description",
+        "categoryId": 2,
+        "price": 29.99,
+        "stockQuantity": 50,
+        "barcode": "987654321",
+        "warehouseId": 2
+    }
+]
+```
+- **Status**: `200 OK` (returns the list of all products)
+- **Status**: `500 Internal Server Error` (if an error occurs)
+
+---
+
+### 4. **Update an existing product**
+
+- **Method**: `PUT`
+- **Endpoint**: `/product/{productId}`
+- **Path Variable**:
+  - `productId` (int) - The ID of the product to update.
+- **Request Body**:
+```json
+{
+    "name": "Updated Product Name",
+    "description": "Updated Description",
+    "categoryId": 1,
+    "price": 24.99,
+    "stockQuantity": 150,
+    "barcode": "123456789",
+    "warehouseId": 1
+}
+```
+- **Response**:
+  - **Status**: `200 OK` (if product is updated successfully)
+  - **Status**: `404 Not Found` (if product is not found)
+  - **Status**: `500 Internal Server Error` (if an error occurs)
+
+---
+
+### 5. **Delete a product by ID**
+
+- **Method**: `DELETE`
+- **Endpoint**: `/product/{productId}`
+- **Path Variable**:
+  - `productId` (int) - The ID of the product to delete.
+- **Response**:
+  - **Status**: `204 No Content` (if product is deleted successfully)
+  - **Status**: `404 Not Found` (if product is not found)
+  - **Status**: `500 Internal Server Error` (if an error occurs)
+
+---
+
+## Error Responses
+
+- **400 Bad Request**: If the request body is invalid.
+- **404 Not Found**: If the product with the specified `productId` does not exist.
+- **500 Internal Server Error**: If there is an unexpected error during the process.
