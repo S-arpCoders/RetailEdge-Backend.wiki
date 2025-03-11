@@ -1,8 +1,10 @@
-# **Users**
- **Base URL**  
-`http://<service-host>/users`
 
-## **Endpoints**
+
+# **Users**  
+**Base URL**  
+`http://<service-host>/users`  
+
+## **Endpoints**  
 
 ### **1. Add a New User**  
 - **Endpoint:** `POST /users/add`  
@@ -10,13 +12,16 @@
 - **Request Body:**  
   ```json
   {
-    "id": 1,
     "name": "John Doe",
-    "email": "john.doe@example.com"
+    "surname": "Doe",
+    "email": "john.doe@example.com",
+    "password": "securepassword",
+    "phone_no": "1234567890"
   }
   ```
 - **Response:**  
-  - `200 OK` if the user is added successfully.  
+  - `201 Created` if the user is added successfully.  
+  - `409 Conflict` if the email already exists.  
   - `400 Bad Request` if the request body is invalid.  
 
 ### **2. Retrieve All Users**  
@@ -26,66 +31,69 @@
   ```json
   [
     {
-      "id": 1,
+      "userId": 1,
       "name": "John Doe",
-      "email": "john.doe@example.com"
+      "surname": "Doe",
+      "email": "john.doe@example.com",
+      "phone_no": "1234567890"
     },
     {
-      "id": 2,
+      "userId": 2,
       "name": "Jane Doe",
-      "email": "jane.doe@example.com"
+      "surname": "Doe",
+      "email": "jane.doe@example.com",
+      "phone_no": "0987654321"
     }
   ]
   ```
 - **Response Codes:**  
   - `200 OK` if users are retrieved successfully.  
   - `500 Internal Server Error` if there is an issue retrieving users.  
----
 
+### **3. Retrieve a User by Email**  
+- **Endpoint:** `GET /users/email/{email}`  
+- **Description:** Retrieves a user by their email address.  
+- **Response:**  
+  ```json
+  {
+    "userId": 1,
+    "name": "John Doe",
+    "surname": "Doe",
+    "email": "john.doe@example.com",
+    "phone_no": "1234567890"
+  }
+  ```
+- **Response Codes:**  
+  - `200 OK` if the user is found.  
+  - `404 Not Found` if no user is found with the given email.  
 
-# **Business Endpoints**  
-
- **Base URL**  
-`http://<service-host>/businesses`  
-
-## **Endpoints**  
-
-### **1. Add a New Business**  
-- **Endpoint:** `POST /businesses/add`  
-- **Description:** Adds a new business to the system.  
+### **4. Update an Existing User**  
+- **Endpoint:** `PUT /users/update`  
+- **Description:** Updates an existing user's details.  
 - **Request Body:**  
   ```json
   {
-    "id": 1,
-    "name": "ABC Store",
-    "owner": "John Doe",
-    "location": "123 Main Street"
+    "userId": 1,
+    "name": "John Doe",
+    "surname": "Doe",
+    "email": "john.doe@example.com",
+    "password": "newpassword",
+    "phone_no": "9876543210"
   }
   ```
 - **Response:**  
-  - `201 Created` if the business is added successfully.  
-  - `400 Bad Request` if the request body is invalid.  
+  - `200 OK` if the user is updated successfully.  
+  - `404 Not Found` if the user does not exist.  
+  - `500 Internal Server Error` if there is an issue updating the user.  
 
-### **2. Retrieve All Businesses**  
-- **Endpoint:** `GET /businesses/all`  
-- **Description:** Returns a list of all registered businesses.  
-- **Response:**  
-  ```json
-  [
-    {
-      "id": 1,
-      "name": "ABC Store",
-      "owner": "John Doe",
-      "location": "123 Main Street"
-    },
-    {
-      "id": 2,
-      "name": "XYZ Market",
-      "owner": "Jane Doe",
-      "location": "456 Elm Street"
-    }
-  ]
-  ```
+### **5. Delete a User**  
+- **Endpoint:** `DELETE /users/delete/{id}`  
+- **Description:** Deletes a user by their ID.  
 - **Response Codes:**  
-  - `200 OK` if businesses are retrieved successfully.  
-  - `500 Internal Server Error` if there is an issue retrieving businesses.  
+  - `200 OK` if the user is deleted successfully.  
+  - `404 Not Found` if the user does not exist.  
+  - `500 Internal Server Error` if there is an issue deleting the user.  
+
+---
+
+This documentation now fully reflects the CRUD operations for users. 🚀 Let me know if you need further adjustments!
