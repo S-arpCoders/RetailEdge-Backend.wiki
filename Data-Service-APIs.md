@@ -225,3 +225,66 @@
 - **400 Bad Request**: If the request body is invalid.
 - **404 Not Found**: If the product with the specified `productId` does not exist.
 - **500 Internal Server Error**: If there is an unexpected error during the process.
+
+
+---
+## Product-warehouse
+
+**HTTP Method:**
+
+* `GET`
+
+**Endpoint URL:**
+
+* `/product-warehouse`
+
+**Response Body:**
+
+The response body will be a JSON array of objects. Each object represents a product and contains the following fields:
+
+* `productName` (string): The name of the product.
+* `stock_quantity` (integer): The current stock quantity of the product.
+* `Price` (number): The price of the product.
+* `warehouseName` (string): The name of the warehouse where the product is stored.
+
+**Example Response:**
+
+```json
+[
+    {
+        "productName": "Group leader",
+        "stock_quantity": 53,
+        "Price": 13.00,
+        "warehouseName": "Clememnt"
+    },
+    {
+        "productName": "sauvage",
+        "stock_quantity": 15,
+        "Price": 1500.00,
+        "warehouseName": "Clememnt"
+    },
+    {
+        "productName": "Laptop X100",
+        "stock_quantity": 50,
+        "Price": 1200.00,
+        "warehouseName": "Clememnt"
+    },
+    {
+        "productName": "Wireless Mouse M20",
+        "stock_quantity": 200,
+        "Price": 25.00,
+        "warehouseName": "Clememnt"
+    },
+    {
+        "productName": "Desktop PC D500",
+        "stock_quantity": 30,
+        "Price": 900.00,
+        "warehouseName": "Secondary Tech Warehouse"
+    }
+]
+```
+
+**Possible Error Codes:**
+
+* **200 OK:** Successful retrieval of product warehouse data.
+* **500 Internal Server Error:** An error occurred on the server while processing the request (e.g., database connection error).
